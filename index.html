@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>International Shop Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #f5f7fb;
+        color: #d80606;
+        overflow-x: hidden;
+      }
+
+      :root {
+        --primary: #0c034a;
+        --secondary: #2563eb;
+        --light: #ffffff;
+        --soft: #eef2ff;
+        --text: #4b5563;
+        --danger: #ef4444;
+        --success: #10b981;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      header {
+        background: linear-gradient(135deg, #0f172a, #ffd000);
+        color: white;
+        padding: 14px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow);
+        gap: 10px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: logo-glow 3.5s ease-in-out infinite alternate;
+        min-width: 0;
+      }
+
+      .logo-image {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        object-fit: contain;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.22);
+        padding: 6px;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        animation: logo-pulse 2.4s ease-in-out infinite;
+      }
+
+      .logo-text {
+        font-size: 1.1rem;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: white;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .logo-text span {
+        color: #ffd600;
+      }
+
+      nav {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      @keyframes logo-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+      }
+
+      @keyframes logo-glow {
+        0% {
+          filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+        }
+        100% {
+          filter: drop-shadow(0 0 18px rgba(255, 214, 10, 0.7));
+        }
+      }
+
+      nav a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: 0.3s;
+        white-space: nowrap;
+      }
+
+      nav a:hover {
+        color: #93c5fd;
+      }
+
+      .cart-btn {
+        position: relative;
+        background: white;
+        color: var(--primary);
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -5px;
+        background: red;
+        color: white;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 60px 5%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+        gap: 40px;
+        background: linear-gradient(to right, #eff6ff, #ffffff);
+      }
+
+      .hero-text h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.2;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+
+      .hero-text p {
+        color: var(--text);
+        margin-bottom: 30px;
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .hero-text button {
+        padding: 14px 24px;
+        border: none;
+        background: var(--secondary);
+        color: white;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-text button:hover {
+        transform: translateY(-3px);
+        background: #1d4ed8;
+      }
+
+      .hero-image {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .slider {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+      }
+
+      .slide.active {
+        opacity: 1;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .slide-content {
+        position: absolute;
+        bottom: 30px;
+        left: 20px;
+        right: 20px;
+        color: white;
+        background: rgba(0, 0, 0, 0.45);
+        padding: 16px;
+        border-radius: 12px;
+        backdrop-filter: blur(6px);
+      }
+
+      .slide-content h3 {
+        font-size: clamp(1.2rem, 4vw, 2rem);
+        margin-bottom: 8px;
+      }
+
+      .slide-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .slider-dots {
+        position: absolute;
+        bottom: 12px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        z-index: 20;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .dot.active {
+        background: white;
+        transform: scale(1.2);
+      }
+
+      .section-title {
+        text-align: center;
+        margin: 50px 0 20px;
+        padding: 0 5%;
+      }
+
+      .section-title h2 {
+        font-size: clamp(1.6rem, 5vw, 2.4rem);
+        color: var(--primary);
+      }
+
+      /* KEY FIX: single column on mobile, 2+ on wider screens */
+      .products {
+        padding: 20px 5% 60px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: 0.3s;
+        position: relative;
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .product-content {
+        padding: 16px;
+      }
+
+      .product-content h3 {
+        margin-bottom: 8px;
+        color: var(--primary);
+        font-size: 1rem;
+      }
+
+      .product-content p {
+        color: var(--text);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+
+      .price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 12px;
+      }
+
+      .product-content button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: var(--primary);
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .product-content button:hover {
+        background: var(--secondary);
+      }
+
+      /* Cart sidebar: full width on mobile */
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 400px;
+        max-width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background: white;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        transition: 0.4s ease;
+        overflow-y: auto;
+        z-index: 2000;
+      }
+
+      .cart-sidebar.active {
+        right: 0;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .close-cart {
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--danger);
+      }
+
+      .cart-item {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        align-items: center;
+        background: #f8fafc;
+        padding: 10px;
+        border-radius: 12px;
+      }
+
+      .cart-item img {
+        width: 65px;
+        height: 65px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .cart-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .cart-info h4 {
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cart-info p {
+        font-size: 0.85rem;
+        color: var(--text);
+      }
+
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .qty-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .qty-number {
+        font-weight: 600;
+        min-width: 20px;
+        text-align: center;
+      }
+
+      .success-message {
+        background: #dcfce7;
+        color: #166534;
+        padding: 14px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: none;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .remove-btn {
+        background: var(--danger);
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 6px;
+        font-size: 0.8rem;
+      }
+
+      .total {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 16px 0;
+        color: var(--primary);
+      }
+
+      .checkout-form {
+        margin-top: 16px;
+        padding-bottom: 80px;
+      }
+
+      .delivery-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: #f1f5f9;
+        padding: 6px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+
+      .delivery-tab {
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        background: transparent;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .delivery-tab.active {
+        background: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .pickup-container {
+        display: none;
+        margin-bottom: 16px;
+      }
+
+      .pickup-container.active {
+        display: block;
+      }
+
+      .pickup-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px;
+        background: #f8fafc;
+        border: 1px solid #e6eef8;
+        border-radius: 12px;
+      }
+
+      .pickup-card .pickup-info {
+        order: 1;
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: left;
+      }
+
+      .pickup-card input[type="checkbox"] {
+        order: 2;
+        margin-left: 12px;
+        flex: 0 0 auto;
+      }
+
+      .pickup-card .pickup-info h4 {
+        margin-bottom: 4px;
+        color: var(--primary);
+      }
+
+      .pickup-card .pickup-info p {
+        margin: 0 0 4px 0;
+        color: var(--text);
+        line-height: 1.4;
+        font-size: 0.9rem;
+      }
+
+      .pickup-card .pickup-info span {
+        color: var(--success);
+        font-weight: 700;
+      }
+
+      .pickup-form {
+        margin-top: 10px;
+        display: none;
+      }
+
+      .pickup-form.active {
+        display: block;
+      }
+
+      .input-group {
+        margin-bottom: 12px;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #555;
+      }
+
+      .name-grid,
+      .address-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .checkout-form h3 {
+        margin-bottom: 12px;
+        color: var(--primary);
+      }
+
+      .faded-out {
+        opacity: 0.4;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+
+      .checkout-form input,
+      .checkout-form select,
+      .checkout-form textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        outline: none;
+        transition: 0.3s;
+        font-size: 0.9rem;
+      }
+
+      .checkout-form input:focus,
+      .checkout-form select:focus,
+      .checkout-form textarea:focus {
+        border-color: var(--secondary);
+      }
+
+      .checkout-btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--success);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .checkout-btn:hover {
+        background: #059669;
+      }
+
+      footer {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 24px 5%;
+        margin-top: 40px;
+        font-size: 0.9rem;
+        line-height: 1.8;
+      }
+
+      /* ── MOBILE BREAKPOINTS ── */
+      @media (max-width: 600px) {
+        header {
+          padding: 12px 4%;
+        }
+
+        .logo-text {
+          font-size: 0.85rem;
+        }
+
+        .logo-image {
+          width: 40px;
+          height: 40px;
+        }
+
+        nav {
+          display: none;
+        }
+
+        .cart-btn {
+          padding: 9px 13px;
+          font-size: 0.82rem;
+        }
+
+        /* Single column product grid on small phones */
+        .products {
+          grid-template-columns: 1fr;
+          padding: 16px 4% 50px;
+          gap: 18px;
+        }
+
+        .hero {
+          padding: 40px 4%;
+          gap: 28px;
+        }
+
+        .hero-image {
+          height: 280px;
+        }
+
+        .section-title {
+          margin: 36px 0 14px;
+        }
+
+        /* Full-width cart on mobile */
+        .cart-sidebar {
+          width: 100vw;
+          padding: 16px;
+        }
+
+        .name-grid,
+        .address-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 900px) {
+        nav {
+          display: none;
+        }
+
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+          padding: 16px 4% 50px;
+        }
+      }
+      .whatsapp-float {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        left: auto;
+        z-index: 9999;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      @media (max-width: 600px) {
+        .whatsapp-float {
+          bottom: 140px;
+          right: 16px;
+          left: auto;
+        }
+      }
+
+      .whatsapp-float-icon {
+        background: #25d366;
+        color: white;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        transition: transform 0.2s;
+      }
+
+      .whatsapp-float:hover .whatsapp-float-icon {
+        transform: scale(1.12);
+      }
+
+      .whatsapp-float-text {
+        background: white;
+        color: #d80606;
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 900;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        white-space: nowrap;
+        animation: textPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes textPulse {
+        0%,
+        100% {
+          opacity: 0.7;
+          transform: translateY(0px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-4px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="images/pngegg (1).png"
+          alt="International Shop logo"
+          class="logo-image"
+        />
+        <div class="logo-text">International Shop<span> Online</span></div>
+      </div>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#">About</a>
+      </nav>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <div class="section-title">
+      <h2>Our Products</h2>
+    </div>
+
+    <section class="products" id="products"></section>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <span class="close-cart" onclick="toggleCart()">✖</span>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="total">Total: €<span id="cart-total">0</span></div>
+
+      <div class="success-message" id="success-message">
+        Order received successfully, thanks for shopping with us.
+      </div>
+
+      <form class="checkout-form" id="checkout-form">
+        <h3>Delivery</h3>
+
+        <div class="delivery-tabs">
+          <button
+            type="button"
+            class="delivery-tab active"
+            id="shipBtn"
+            onclick="switchDelivery('ship', this)"
+          >
+            🚚 Ship
+          </button>
+
+          <button
+            type="button"
+            class="delivery-tab"
+            id="pickupBtn"
+            onclick="switchDelivery('pickup', this)"
+          >
+            📍 Pickup
+          </button>
+        </div>
+
+        <div class="pickup-container" id="pickup-container">
+          <label class="pickup-card">
+            <input type="checkbox" id="pickup-check" />
+            <div class="pickup-info">
+              <h4>Pickup Station</h4>
+              <p>Corso camillo benso di cavour, 10B</p>
+              <span>Free Pickup</span>
+            </div>
+          </label>
+
+          <div class="pickup-form" id="pickup-form">
+            <label for="pickup-person-name">Name for pickup</label>
+            <input
+              type="text"
+              id="pickup-person-name"
+              placeholder="Full name for pickup"
+            />
+
+            <div class="input-group" style="margin-top: 8px">
+              <label for="pickup-location">Pickup location</label>
+              <select id="pickup-location">
+                <option value="">Select pickup location</option>
+                <option>Corso camillo benso di cavour, 10B</option>
+              </select>
+            </div>
+            <div
+              class="input-group"
+              style="margin-top: 8px"
+              id="pickup-phone-group"
+            >
+              <label for="pickup-phone">Contact phone</label>
+              <input
+                id="pickup-phone"
+                type="tel"
+                placeholder="Phone for pickup"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Country/Region</label>
+          <select id="country" required>
+            <option>Italy</option>
+            <option>Austria</option>
+            <option>Belguim</option>
+            <option>Croatia</option>
+            <option>Cyprus</option>
+            <option>Denmark</option>
+            <option>Estonia</option>
+            <option>Finland</option>
+            <option>France</option>
+            <option>Germany</option>
+            <option>Greece</option>
+            <option>Hungary</option>
+            <option>Ireland</option>
+            <option>Latvia</option>
+            <option>Lithuania</option>
+            <option>Luxembourg</option>
+            <option>Malta</option>
+            <option>Netherlands</option>
+            <option>Poland</option>
+            <option>Portugal</option>
+            <option>Romania</option>
+            <option>Slovakia</option>
+            <option>Slovenia</option>
+          </select>
+        </div>
+
+        <div class="name-grid">
+          <input
+            id="firstName"
+            name="firstName"
+            type="text"
+            placeholder="First name"
+            required
+          />
+          <input
+            id="lastName"
+            name="lastName"
+            type="text"
+            placeholder="Last name"
+            required
+          />
+        </div>
+
+        <input id="email" type="email" placeholder="Email Address" required />
+        <input id="address" type="text" placeholder="Address" required />
+        <input
+          id="apartment"
+          type="text"
+          placeholder="Apartment, suite, etc. (optional)"
+        />
+
+        <div class="address-grid">
+          <input
+            id="postalCode"
+            type="text"
+            placeholder="Postal code"
+            required
+          />
+          <input id="city" type="text" placeholder="City" required />
+        </div>
+
+        <div class="input-group" id="province-group">
+          <label>Province</label>
+          <select id="province" required>
+            <option>Agriento</option>
+            <option>Alessandria</option>
+            <option>Acona</option>
+            <option>Arezzo</option>
+            <option>Ascili-Piceno</option>
+            <option>Asti</option>
+            <option>Avellino</option>
+            <option>Bari</option>
+            <option>Barletta-Andria-Trani</option>
+            <option>Belluno</option>
+            <option>Bergamo</option>
+            <option>Biella</option>
+            <option>Bologna</option>
+            <option>Bolzano</option>
+            <option>Brescia</option>
+            <option>Brindisi</option>
+            <option>Cagliari</option>
+            <option>caltanissetta</option>
+            <option>campobasso</option>
+            <option>Carbonia-Iglesias</option>
+            <option>Caserta</option>
+            <option>Castania</option>
+            <option>Chieti</option>
+            <option>Como</option>
+            <option>Cosenza</option>
+            <option>Cosenza</option>
+            <option>Cremona</option>
+            <option>Crotone</option>
+            <option>Cuneo</option>
+            <option>Enna</option>
+            <option>Fermo</option>
+            <option>Ferrara</option>
+            <option>Firenze</option>
+            <option>Foggia</option>
+            <option>Forli-Casena</option>
+            <option>Genova</option>
+            <option>Gorizia</option>
+            <option>Insernia</option>
+            <option>L'Aquila</option>
+            <option>La-Spezia</option>
+            <option>Latina</option>
+            <option>Lecce</option>
+            <option>Lecro</option>
+            <option>Livorno</option>
+            <option>Lodi</option>
+            <option>Lucca</option>
+            <option>Macerata</option>
+            <option>Mantova</option>
+            <option>Massa-Carrara</option>
+            <option>Matera</option>
+            <option>Medio-Campidano</option>
+            <option>Messina</option>
+            <option>Milano</option>
+            <option>Modera</option>
+            <option>Moza-Brianza</option>
+            <option>Napoli</option>
+            <option>Novara</option>
+            <option>Nuoro</option>
+            <option>Ogliastra</option>
+            <option>Olbia Tempio</option>
+            <option>Oristano</option>
+            <option>Padova</option>
+            <option>Palermo</option>
+            <option>Parma</option>
+            <option>Pavia</option>
+            <option>Perugia</option>
+            <option>Pesaro-Urbino</option>
+            <option>Pescara</option>
+            <option>Pesaro-urbno</option>
+            <option>Piacenza</option>
+            <option>Pisa</option>
+            <option>Pistoia</option>
+            <option>Pordenone</option>
+            <option>Potenza</option>
+            <option>Prao</option>
+            <option>Ragusa</option>
+            <option>Ravenna</option>
+            <option>Reggio Calabria</option>
+            <option>Reggio Emilia</option>
+            <option>Rieti</option>
+            <option>Rimini</option>
+            <option>Rome</option>
+            <option>Rovigo</option>
+            <option>Salerno</option>
+            <option>Sud Sardegna</option>
+            <option>Taranto</option>
+            <option>Teramo</option>
+            <option>Terni</option>
+            <option>Torino</option>
+            <option>Trapani</option>
+            <option>Tranto</option>
+            <option>Trapani</option>
+            <option>Trento</option>
+            <option>Treviso</option>
+            <option>Trieste</option>
+            <option>Udine</option>
+            <option>Varese</option>
+            <option>Venezia</option>
+            <option>Verbania</option>
+            <option>Verceli</option>
+            <option>Vibo Valentia</option>
+            <option>Vicerca</option>
+            <option>Viterbo</option>
+          </select>
+        </div>
+
+        <div class="input-group" id="phone-group">
+          <label>Phone</label>
+          <input id="phone" type="tel" placeholder="Phone" required />
+        </div>
+
+        <div class="input-group" id="delivery-group">
+          <label>Delivery Option</label>
+          <select id="deliveryOption" required>
+            <option>Standard Delivery</option>
+            <option>Express Delivery</option>
+            <option>Pickup Station</option>
+          </select>
+        </div>
+
+        <div class="input-group" id="payment-group">
+          <label>Payment Method</label>
+          <select id="paymentMethod" required>
+            <option>Delivery</option>
+            <option>Pick up</option>
+          </select>
+        </div>
+
+        <button type="submit" class="checkout-btn">Confirm Order</button>
+      </form>
+    </div>
+
+    <footer>
+      <p>
+        © 2026 International Shop Online. <br />
+        All rights reserved. <br />
+        Premium Quality and Budget friendly for All
+      </p>
+    </footer>
+
+    <script>
+      const products = [
+        {
+          name: "Kenkey",
+          price: 2,
+          image: "./images/1.jpeg",
+          description:
+            "Traditional Ghanaian staple food, made from cornmeal. You will love it.",
+        },
+        {
+          name: "Hot pepper sauce",
+          price: 5,
+          image: "./images/2.jpeg",
+          description:
+            "Spicy and flavorful sauce perfect for adding heat to your favorite dishes.",
+          sizes: [
+            { label: "Small", price: 5 },
+            { label: "Medium", price: 10 },
+            { label: "Big", price: 20 },
+          ],
+        },
+        {
+          name: "Waakye leaves",
+          price: 5,
+          image: "./images/waakye leaves .jpeg",
+          description:
+            "Fresh waakye leaves for traditional Ghanaian waakye. It gives a natural colour for your waakye.",
+        },
+        {
+          name: "Ghana Star Palm Oil",
+          price: 4,
+          image: "./images/red oil1.jpeg?auto=format&fit=crop",
+          description:
+            "Authentic Ghanaian palm oil from Ghana Star, perfect for traditional cooking.",
+        },
+        {
+          name: "Milo",
+          price: 9,
+          image: "./images/milo.jpeg?auto=format&fit=crop",
+          description: "Break your fast with this delicious milo drink.",
+        },
+
+        {
+          name: "Kivo Pepper",
+          price: 2,
+          image: "./images/kivo.jpeg?auto=format&fit=crop",
+          description: "Break your fast with this delicious milo drink.",
+        },
+
+        {
+          name: "Tuo zafi mix flour",
+          price: 6,
+          image: "./images/tuo.jpeg?auto=format&fit=crop",
+          description:
+            "Oragnic natural tuo zafi mix flour, made for easy preparation.",
+        },
+
+        {
+          name: "Gye aware natural spices",
+          price: 4,
+          image: "./images/gye.jpeg?auto=format&fit=crop",
+          description: "Authentic Ghanaian spices for traditional cooking.",
+        },
+
+        {
+          name: "Nsawam Hausa Koko",
+          price: 7,
+          image: "./images/nsa.jpeg?auto=format&fit=crop",
+          description: "Break your fast with this delicious Hausa Koko.",
+        },
+
+        {
+          name: "Earthenware bowl (Asanka)",
+          price: 25,
+          image: "./images/earthenware.jpeg?auto=format&fit=crop",
+          description: "Break your fast with this delicious milo drink.",
+        },
+
+        {
+          name: "Tombrown",
+          price: 5,
+          image: "./images/tombrown.jpeg?auto=format&fit=crop",
+          description:
+            "Traditional Ghanaian snack, made from cornmeal and served with various accompaniments.",
+        },
+        {
+          name: "Seasoning of all kinds",
+          price: 1,
+          image: "./images/seasoning.jpeg?auto=format&fit=crop",
+          description: "A variety of seasonings to enhance your dishes.",
+        },
+        {
+          name: "Wintia",
+          price: 5,
+          image: "./images/wintia.jpeg?auto=format&fit=crop",
+          description:
+            "Natural wintia, perfect for making traditional Ghanaian dishes especially soup.",
+        },
+
+        {
+          name: "Melon seed (Wrewre)",
+          price: 5,
+          image: "./images/wrewre.jpeg?auto=format&fit=crop",
+          description:
+            "Fresh wrewre, perfect for making traditional Ghanaian dishes especially soup.",
+        },
+
+        {
+          name: "Kivo gari mix",
+          price: 5,
+          image: "images/gari.jpg",
+          description:
+            "Fresh dawadawa, perfect for making traditional Ghanaian dishes. Gives your dishes a unique flavor and aroma.",
+        },
+
+        {
+          name: "Dawadawa",
+          price: 5,
+          image: "./images/dawadawa.jpeg?auto=format&fit=crop",
+          description:
+            "Fresh dawadawa, perfect for making traditional Ghanaian dishes. Gives your dishes a unique flavor and aroma.",
+        },
+        {
+          name: "Cerelac",
+          price: 2,
+          image: "./images/cerelac.jpeg?auto=format&fit=crop",
+          description: "Nutritious breakfast cereal for growing children.",
+        },
+
+        {
+          name: "local gari",
+          price: 7,
+          image: "images/local.jpeg",
+          description:
+            "Fresh local gari, perfect for making traditional Ghanaian dishes.",
+        },
+
+        {
+          name: "Shea butter",
+          price: 5,
+          image: "images/shea.jpeg",
+          description:
+            "Organic shea butter, perfect for skincare and haircare routines. Nourish your skin and hair with natural goodness.",
+        },
+
+        {
+          name: "Kokonte",
+          price: 8,
+          image: "images/kokonte.jpeg",
+          description:
+            "Organic Kokonte, perfect for making traditional Ghanaian dishes.",
+        },
+
+        {
+          name: "Cowbell coffee",
+          price: 2,
+          image: "./images/cowbell coffee.jpeg?auto=format&fit=crop",
+          description:
+            "Rich and aromatic Cowbell coffee, perfect for starting your day with a flavorful cup.",
+        },
+
+        {
+          name: "Chin chin (atsomor)",
+          price: 2,
+          image: "./images/chin.jpeg?auto=format&fit=crop",
+          description:
+            "Delicious traditional Ghanaian snack, perfect for any time of the day.",
+        },
+        {
+          name: "Chocolate",
+          price: 7,
+          image: "./images/choco.jpeg?auto=format&fit=crop",
+          description: "Delicious chocolate bar for a sweet treat.",
+        },
+      ];
+
+      let cart = [];
+
+      function renderProducts() {
+        const container = document.getElementById("products");
+        products.forEach((product) => {
+          container.innerHTML += `
+            <div class="product-card">
+              <img src="${product.image}" alt="${product.name}">
+              <div class="product-content">
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+                <div class="price">€${product.price}</div>
+                <button onclick="addToCart('${product.name}', ${product.price}, '${product.image}')">Add To Cart</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      renderProducts();
+
+      function toggleCart() {
+        document.getElementById("cart-sidebar").classList.toggle("active");
+      }
+
+      function addToCart(name, price, image) {
+        const product = products.find((p) => p.name === name);
+        if (product && product.sizes) {
+          const existingItem = cart.find((item) => item.name === name);
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cart.push({
+              name,
+              price: product.sizes[0].price,
+              image,
+              quantity: 1,
+              size: product.sizes[0].label,
+              sizes: product.sizes,
+            });
+          }
+        } else {
+          const existingItem = cart.find((item) => item.name === name);
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cart.push({ name, price, image, quantity: 1 });
+          }
+        }
+        updateCart();
+      }
+
+      function increaseQuantity(index) {
+        cart[index].quantity += 1;
+        updateCart();
+      }
+
+      function decreaseQuantity(index) {
+        if (cart[index].quantity > 1) {
+          cart[index].quantity -= 1;
+        } else {
+          cart.splice(index, 1);
+        }
+        updateCart();
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+      }
+
+      function updateCart() {
+        const cartItems = document.getElementById("cart-items");
+        const cartCount = document.getElementById("cart-count");
+        const cartTotal = document.getElementById("cart-total");
+
+        cartItems.innerHTML = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price * item.quantity;
+          let sizeHTML = "";
+          if (item.sizes) {
+            sizeHTML = `
+              <div style="margin: 10px 0 8px;">
+                <label style="display:block; font-size:0.88rem; margin-bottom:4px; color:#555;">Choose size</label>
+                <select onchange="changePepperSauceSize(${index}, this.value)" style="width:100%; padding:8px; border-radius:8px; border:1px solid #d1d5db; font-size:0.95rem;">
+                  ${item.sizes
+                    .map(
+                      (size) =>
+                        `<option value=\"${size.label}\" ${item.size === size.label ? "selected" : ""}>${size.label} - €${size.price}</option>`,
+                    )
+                    .join("")}
+                </select>
+              </div>
+            `;
+          }
+          cartItems.innerHTML += `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}">
+              <div class="cart-info">
+                <h4>${item.name}</h4>
+                <p>€${item.price} x ${item.quantity}</p>
+                ${sizeHTML}
+                <div class="quantity-controls">
+                  <button class="qty-btn" onclick="decreaseQuantity(${index})">-</button>
+                  <span class="qty-number">${item.quantity}</span>
+                  <button class="qty-btn" onclick="increaseQuantity(${index})">+</button>
+                </div>
+                <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+              </div>
+            </div>
+          `;
+        });
+
+        cartCount.innerText = cart.length;
+        cartTotal.innerText = total;
+      }
+
+      function changePepperSauceSize(index, newSize) {
+        const item = cart[index];
+        if (!item || !item.sizes) return;
+        const selected = item.sizes.find((size) => size.label === newSize);
+        if (selected) {
+          item.size = selected.label;
+          item.price = selected.price;
+          updateCart();
+        }
+      }
+
+      function switchDelivery(type, button) {
+        document
+          .querySelectorAll(".delivery-tab")
+          .forEach((tab) => tab.classList.remove("active"));
+        if (button) button.classList.add("active");
+
+        const pickupContainer = document.getElementById("pickup-container");
+        const pickupForm = document.getElementById("pickup-form");
+        const pickupCheck = document.getElementById("pickup-check");
+        const phoneGroup = document.getElementById("phone-group");
+        const deliveryGroup = document.getElementById("delivery-group");
+        const paymentGroup = document.getElementById("payment-group");
+
+        const firstNameInput = document.getElementById("firstName");
+        const lastNameInput = document.getElementById("lastName");
+        const addressInput = document.getElementById("address");
+        const postalCodeInput = document.getElementById("postalCode");
+        const cityInput = document.getElementById("city");
+        const provinceSelect = document.getElementById("province");
+        const phoneInput = document.getElementById("phone");
+        const pickupLocationSelect = document.getElementById("pickup-location");
+        const pickupPhoneInput = document.getElementById("pickup-phone");
+        const pickupPhoneGroup = document.getElementById("pickup-phone-group");
+
+        if (type === "pickup") {
+          if (pickupContainer) pickupContainer.classList.add("active");
+          if (pickupForm) pickupForm.classList.add("active");
+          if (pickupCheck) pickupCheck.checked = true;
+          const deliverySelect = document.getElementById("deliveryOption");
+          if (deliverySelect) deliverySelect.value = "Pickup Station";
+          const pickInput = document.getElementById("pickup-person-name");
+          if (pickInput) pickInput.required = true;
+          if (phoneGroup) phoneGroup.style.display = "none";
+          if (deliveryGroup) deliveryGroup.style.display = "none";
+          if (paymentGroup) paymentGroup.style.display = "none";
+          if (document.getElementById("apartment"))
+            document.getElementById("apartment").style.display = "none";
+
+          if (firstNameInput) firstNameInput.required = false;
+          if (lastNameInput) lastNameInput.required = false;
+          if (addressInput) addressInput.required = false;
+          if (postalCodeInput) postalCodeInput.required = false;
+          if (cityInput) cityInput.required = false;
+          if (provinceSelect) provinceSelect.required = false;
+          if (phoneInput) {
+            phoneInput.required = false;
+            phoneInput.value = "";
+          }
+          if (pickupLocationSelect) {
+            pickupLocationSelect.required = true;
+            // keep previous selection if present
+          }
+          if (pickupPhoneInput) {
+            pickupPhoneInput.required = true;
+          }
+          if (pickupPhoneGroup) pickupPhoneGroup.style.display = "";
+          updateProvinceState();
+        } else {
+          if (pickupContainer) pickupContainer.classList.remove("active");
+          if (pickupForm) pickupForm.classList.remove("active");
+          if (pickupCheck) pickupCheck.checked = false;
+          const deliverySelect = document.getElementById("deliveryOption");
+          if (deliverySelect) deliverySelect.value = "Standard Delivery";
+          const pickInput = document.getElementById("pickup-person-name");
+          if (pickInput) {
+            pickInput.required = false;
+            pickInput.value = "";
+          }
+          if (phoneGroup) phoneGroup.style.display = "";
+          if (deliveryGroup) deliveryGroup.style.display = "";
+          if (paymentGroup) paymentGroup.style.display = "";
+          if (document.getElementById("apartment"))
+            document.getElementById("apartment").style.display = "";
+
+          if (firstNameInput) firstNameInput.required = true;
+          if (lastNameInput) lastNameInput.required = true;
+          if (addressInput) addressInput.required = true;
+          if (postalCodeInput) postalCodeInput.required = true;
+          if (cityInput) cityInput.required = true;
+          if (provinceSelect) provinceSelect.required = true;
+          if (phoneInput) phoneInput.required = true;
+          if (pickupLocationSelect) {
+            pickupLocationSelect.required = false;
+            pickupLocationSelect.value = "";
+          }
+          if (pickupPhoneInput) {
+            pickupPhoneInput.required = false;
+            pickupPhoneInput.value = "";
+          }
+          if (pickupPhoneGroup) pickupPhoneGroup.style.display = "none";
+        }
+        updateProvinceState();
+      }
+
+      function updateProvinceState() {
+        const countrySelect = document.getElementById("country");
+        const provinceGroup = document.getElementById("province-group");
+        const provinceSelect = document.getElementById("province");
+        const deliverySelect = document.getElementById("deliveryOption");
+
+        if (
+          !provinceGroup ||
+          !provinceSelect ||
+          !countrySelect ||
+          !deliverySelect
+        ) {
+          return;
+        }
+
+        const countryIsItaly = countrySelect.value === "Italy";
+        const deliveryIsPickup = deliverySelect.value === "Pickup Station";
+        const shouldShowProvince = !deliveryIsPickup && countryIsItaly;
+
+        if (shouldShowProvince) {
+          provinceGroup.classList.remove("faded-out");
+          provinceSelect.disabled = false;
+          provinceSelect.required = true;
+        } else {
+          provinceGroup.classList.add("faded-out");
+          provinceSelect.disabled = true;
+          provinceSelect.required = false;
+        }
+      }
+
+      const countrySelect = document.getElementById("country");
+      const deliveryOptionSelect = document.getElementById("deliveryOption");
+      if (countrySelect)
+        countrySelect.addEventListener("change", updateProvinceState);
+      if (deliveryOptionSelect)
+        deliveryOptionSelect.addEventListener("change", updateProvinceState);
+      updateProvinceState();
+
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function showSlide(index) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+        dots.forEach((dot) => dot.classList.remove("active"));
+        if (slides[index]) slides[index].classList.add("active");
+        if (dots[index]) dots[index].classList.add("active");
+      }
+
+      function nextSlide() {
+        if (slides.length === 0) return;
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      setInterval(nextSlide, 4000);
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          currentSlide = index;
+          showSlide(currentSlide);
+        });
+      });
+
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (cart.length === 0) {
+            alert("Your cart is empty. Please add products first.");
+            return;
+          }
+
+          const country = document.getElementById("country").value;
+          const firstName = document.getElementById("firstName").value;
+          const lastName = document.getElementById("lastName").value;
+          const email = document.getElementById("email").value;
+          const address = document.getElementById("address").value;
+          const apartment = document.getElementById("apartment").value;
+          const postalCode = document.getElementById("postalCode").value;
+          const city = document.getElementById("city").value;
+          const province = document.getElementById("province").value;
+          const phone = document.getElementById("phone").value;
+          const delivery = document.getElementById("deliveryOption").value;
+          const payment = document.getElementById("paymentMethod").value;
+
+          const pickupNameEl = document.getElementById("pickup-person-name");
+          const pickupName = pickupNameEl ? pickupNameEl.value.trim() : "";
+          const pickupLocationEl = document.getElementById("pickup-location");
+          const pickupLocation = pickupLocationEl
+            ? pickupLocationEl.value.trim()
+            : "";
+          const pickupPhoneEl = document.getElementById("pickup-phone");
+          const pickupPhone = pickupPhoneEl ? pickupPhoneEl.value.trim() : "";
+
+          const fullName =
+            delivery === "Pickup Station" && pickupName
+              ? pickupName
+              : `${firstName} ${lastName}`;
+
+          let orderDetails = "";
+          let grandTotal = 0;
+
+          cart.forEach((item) => {
+            grandTotal += item.price * item.quantity;
+            orderDetails += `• ${item.name} x${item.quantity} - €${item.price * item.quantity}%0A`;
+          });
+
+          const whatsappNumber = "393510859111";
+          const defaultPickup =
+            "Corso camillo benso di cavour, 10B (Free Pickup)";
+          const messageAddress =
+            delivery === "Pickup Station"
+              ? pickupLocation || defaultPickup
+              : address;
+
+          const pickupInfoLine =
+            delivery === "Pickup Station"
+              ? `📍 Pickup Location: ${pickupLocation || defaultPickup}\n`
+              : `📍 Address: ${messageAddress}\n`;
+
+          const phoneUsed =
+            delivery === "Pickup Station" ? pickupPhone || phone : phone;
+
+          const message = `🛒 *NEW CUSTOMER ORDER*\n\n👤 Name: ${fullName}\n📧 Email: ${email}\n📞 Phone: ${phoneUsed || "N/A"}\n🌍 Country: ${country}\n🏙️ City: ${city || "N/A"}\n${pickupInfoLine}🏠 Apartment: ${apartment || "N/A"}\n📮 Postal Code: ${postalCode || "N/A"}\n🗺️ Province: ${province || "N/A"}\n🚚 Delivery: ${delivery}\n💳 Payment: ${payment}\n\n📦 *Items Ordered:*\n${orderDetails}\n💰 Total: €${grandTotal}`;
+
+          const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+          window.open(whatsappUrl, "_blank");
+
+          document.getElementById("success-message").style.display = "block";
+          setTimeout(() => {
+            document.getElementById("success-message").style.display = "none";
+          }, 5000);
+
+          cart = [];
+          updateCart();
+          this.reset();
+        });
+    </script>
+    <a
+      href="https://wa.me/393510859111?text=Hello%20International%20Shop%20Online!%20I%20want to make%20a%20 an enquiry%20about%20your%20products."
+      target="_blank"
+      class="whatsapp-float"
+      title="Chat with us on WhatsApp"
+    >
+      <div class="whatsapp-float-icon">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="white"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M17.6 6.4C15.8 4.6 13.5 3.5 11 3.5C6.6 3.5 3 7.1 3 11.5C3 13.1 3.4 14.6 4.1 16L3.5 21l5.2-1.6c1.2 0.7 2.6 1.1 4.1 1.1h0c4.4 0 8-3.6 8-8S21.9 6.4 17.6 6.4m0 14.6h-0c-1.3 0-2.5-0.3-3.6-1l-0.3-0.2l-2.7 0.8l0.8-2.6l-0.2-0.3c-0.7-1.1-1.1-2.4-1.1-3.8c0-3.6 3-6.6 6.6-6.6s6.6 3 6.6 6.6S21.2 21 17.6 21m3.6-4.9c-0.2-0.1-1.1-0.5-1.3-0.6s-0.3-0.1-0.4 0.1c-0.1 0.3-0.5 0.6-0.6 0.7c-0.1 0.1-0.3 0.2-0.5 0.1c-0.2-0.1-1-0.4-1.9-1.2c-0.7-0.6-1.2-1.4-1.3-1.6c-0.1-0.2 0-0.4 0.1-0.5c0.1-0.1 0.2-0.2 0.3-0.4c0.1-0.1 0.2-0.2 0.2-0.4c0-0.2-0.1-0.3-0.2-0.5c-0.1-0.2-0.4-0.5-0.6-0.7c-0.2-0.2-0.4-0.3-0.6-0.4c-0.2-0.1-0.3 0-0.4 0.1c-0.1 0.1-0.4 0.4-0.4 0.9s0.3 1 0.4 1.1s0.7 1 1.5 1.6c1 0.7 1.8 1 2 1.1c0.2 0.1 0.4 0.1 0.5-0.1c0.2-0.2 0.3-0.5 0.5-0.8c0.1-0.3 0.2-0.4 0.4-0.4c0.2 0 0.4 0 0.6 0.1c0.2 0.1 0.6 0.3 0.8 0.5s0.3 0.3 0.4 0.5c0.1 0.2 0 0.4-0.1 0.6c-0.1 0.2-0.4 0.5-0.6 0.7"
+          />
+        </svg>
+      </div>
+      <div class="whatsapp-float-text">Hello! I'm here to help, Come in.</div>
+    </a>
+  </body>
+</html>
